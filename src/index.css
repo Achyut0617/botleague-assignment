@@ -1,0 +1,50 @@
+/* ---------------------------------------------------------------------
+   Fonts
+   - "Anton" = a heavy condensed display font. Used for big headings so
+     the site feels like a sports/competition brand (matches the arena
+     / robotics-league theme from the design).
+   - "Inter" = a clean, very readable font. Used for normal paragraph
+     text, form labels, nav links, etc.
+   NOTE: CSS requires all @import rules to appear before any other
+   rules (including @import "tailwindcss" below), or browsers/build
+   tools will warn and may ignore them.
+--------------------------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------
+   Design tokens (Tailwind v4 "@theme" block)
+   Defining colors/fonts here means we can use classes like
+   `bg-brand-red` or `font-display` anywhere in the app instead of
+   repeating raw hex codes / font names everywhere. One source of truth.
+--------------------------------------------------------------------- */
+@theme {
+  --color-brand-black: #0a0a0a;
+  --color-brand-charcoal: #141414;
+  --color-brand-card: #1b1b1b;
+  --color-brand-border: #2a2a2a;
+  --color-brand-red: #e8352f;
+  --color-brand-red-dark: #c22a25;
+  --color-brand-gold: #d8b463;
+  --color-brand-blue: #3f6fd8;
+  --color-brand-muted: #9a9a9a;
+
+  --font-display: "Anton", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-brand-black);
+  color: #f2f2f2;
+  font-family: var(--font-body);
+}
+
+/* Small reusable utility: lets any heading opt into the display font
+   with sensible letter-spacing for that "sports league" feel. */
+.font-display {
+  letter-spacing: 0.02em;
+}
